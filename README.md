@@ -1,5 +1,9 @@
 # zincback
 
+<p align="center">
+  <img src="docs/zincback.png" width="800" alt="zincback: a folder is checked and packed into a chain of zip files (000, 001, 002) on a USB stick">
+</p>
+
 **zincback** (**Z**ip **INC**remental **BACK**up) backs up a folder as a *chain* of plain zip files: one full zip, followed by incremental zips that hold only the files that are new since the zips before them. Every file is read completely before it goes into a zip, so files with read errors (for example from bad sectors) never end up in the backup and are reported instead. Every run writes a log. A separate `check` command reads the whole source, compares it with the backup and can repair damaged files from the chain on request.
 
 The backup is nothing but ordinary zip files: any zip tool can open them, and no manifest or database has to be kept in sync. zincback is written in Python and uses only the standard library.
